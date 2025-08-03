@@ -380,18 +380,33 @@ class _CreateSessionPageState extends ConsumerState<CreateSessionPage> with Tick
         allShots.add(shot);
       }
       
-      // Calculer les statistiques de la session
-      final totalShots = allShots.length;
-      final avgDistance = allShots.map((s) => s.actualDistance ?? 0).reduce((a, b) => a + b) / totalShots;
+             // Calculer les statistiques de la session
+       final totalShots = allShots.length;
+       
+       // Calculer la distance moyenne entre les balles et le drapeau (centre)
+       // Convertir les positions x,y en distances réelles (en mètres)
+       final avgDistance = allShots.map((shot) {
+         // Convertir les coordonnées normalisées (-1 à 1) en mètres
+         // Supposons que le green fait 20m x 20m
+         final greenSize = 20.0; // mètres
+         final distanceX = shot.ballPosition.x * (greenSize / 2); // -10 à 10 mètres
+         final distanceY = shot.ballPosition.y * (greenSize / 2); // -10 à 10 mètres
+         
+         // Distance euclidienne depuis le centre (drapeau)
+         return sqrt(distanceX * distanceX + distanceY * distanceY);
+       }).reduce((a, b) => a + b) / totalShots;
+       
+       // Calculer la précision basée sur la distance moyenne au drapeau
+       // Plus la distance moyenne est faible, plus la précision est élevée
+       // On considère qu'une distance de 0m = 100% de précision, et 10m = 0% de précision
+       final maxDistance = 10.0; // Distance maximale considérée (bord du green)
+       final accuracy = ((maxDistance - avgDistance) / maxDistance * 100).clamp(0, 100);
       
-      // Calculer la précision (distance moyenne par rapport à la cible)
-      final accuracy = 100 - ((allShots.map((s) => (s.actualDistance ?? 0) - _targetDistance).map((d) => d.abs()).reduce((a, b) => a + b) / totalShots) / _targetDistance * 100);
-      
-      final stats = SessionStats(
-        totalShots: totalShots,
-        avgDistance: avgDistance,
-        accuracy: accuracy.clamp(0, 100),
-      );
+             final stats = SessionStats(
+         totalShots: totalShots,
+         avgDistance: avgDistance,
+         accuracy: accuracy.toDouble().clamp(0, 100),
+       );
       
       final newSession = GolfSession(
         id: 'session-${DateTime.now().millisecondsSinceEpoch}',

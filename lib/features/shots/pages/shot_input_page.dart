@@ -256,16 +256,16 @@ class _ShotInputPageState extends ConsumerState<ShotInputPage> {
                           ],
                         ),
                       ),
-                      Expanded(
-                        child: Column(
-                          children: [
-                            Icon(Icons.straighten, size: 30, color: AppTheme.azureBlue),
-                            const SizedBox(height: 4),
-                            Text('${currentSession.stats.avgDistance.toStringAsFixed(1)}m', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                            Text('Distance moy.', style: TextStyle(fontSize: 12, color: Colors.grey[600])),
-                          ],
-                        ),
-                      ),
+                                             Expanded(
+                         child: Column(
+                           children: [
+                             Icon(Icons.straighten, size: 30, color: AppTheme.azureBlue),
+                             const SizedBox(height: 4),
+                             Text('${currentSession.stats.avgDistance.toStringAsFixed(1)}m', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                             Text('Distance au drapeau', style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+                           ],
+                         ),
+                       ),
                       Expanded(
                         child: Column(
                           children: [
